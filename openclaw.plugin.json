@@ -1,0 +1,40 @@
+{
+  "id": "fitness-coach",
+  "name": "Fitness Coach",
+  "description": "Local-first training log, Garmin Connect sync, discomfort follow-ups and performance reviews.",
+  "contracts": {
+    "tools": [
+      "fitness_log_workout",
+      "fitness_correct_workout",
+      "fitness_log_pain_mobility",
+      "fitness_log_body",
+      "fitness_sync_garmin",
+      "fitness_query_history",
+      "fitness_analyze_review",
+      "fitness_manage_profile"
+    ]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dbPath": {
+        "type": "string",
+        "description": "SQLite database path. Defaults to data/fitness/fitness.db in the OpenClaw state directory."
+      },
+      "garminRegion": {
+        "type": "string",
+        "enum": ["global", "cn"],
+        "description": "Garmin Connect region. Defaults to global."
+      },
+      "garminTokenDir": {
+        "type": "string",
+        "description": "Directory for Garmin OAuth files. Defaults to data/fitness/garmin_tokens in the OpenClaw state directory."
+      },
+      "garminTokenPath": {
+        "type": "string",
+        "description": "Legacy setting. Its parent directory is used when garminTokenDir is absent."
+      }
+    }
+  }
+}
